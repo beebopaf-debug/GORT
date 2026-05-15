@@ -28,6 +28,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -435,19 +436,50 @@ p {
   border-block: var(--border-soft);
 }
 
+.trust-strip.section-compact {
+  padding: 34px 24px;
+}
+
 .trust-strip-inner {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 18px;
+  text-align: center;
 }
 
 .trust-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  max-width: 230px;
+  padding: 11px 16px;
+  border: 1px solid rgba(20, 60, 55, 0.14);
+  border-radius: var(--radius-small);
+  background: rgba(248, 246, 241, 0.54);
   color: rgba(33, 32, 32, 0.78);
   font-family: var(--font-ui);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
+  line-height: 1.45;
+  text-decoration: none;
   text-transform: uppercase;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.trust-item:hover,
+.trust-item:focus-visible {
+  background: var(--color-off-white);
+  border-color: rgba(184, 85, 52, 0.42);
+  color: var(--color-coastal-green);
+  transform: translateY(-1px);
+}
+
+.trust-item:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 3px;
 }
 
 .feature-image {
@@ -502,6 +534,13 @@ p {
 
 .comparison-table tr:last-child td {
   border-bottom: 0;
+}
+
+.table-note {
+  max-width: var(--container-reading);
+  margin: 22px auto 0;
+  color: rgba(33, 32, 32, 0.78);
+  text-align: center;
 }
 
 .faq-list {
@@ -683,9 +722,6 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .trust-strip-inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 640px) {
@@ -722,9 +758,17 @@ p {
     width: 100%;
   }
 
-  .trust-strip-inner,
   .footer-links {
     grid-template-columns: 1fr;
+  }
+
+  .trust-strip.section-compact {
+    padding: 28px 20px;
+  }
+
+  .trust-item {
+    width: 100%;
+    max-width: 360px;
   }
 
   .cta-panel {
